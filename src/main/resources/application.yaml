@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: ai_note
+
+  # 数据库配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/ainote?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 961027
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      connection-timeout: 30000
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/*.xml
+  type-aliases-package: com.ainote.entity
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+  # Tomcat 线程池优化（生产环境推荐）
+  tomcat:
+    threads:
+      max: 250
+      min-spare: 20
+    accept-count: 200
+    connection-timeout: 5s
+    keep-alive-timeout: 30s
+    max-connections: 10000
+
+#springdoc:
+#  swagger-ui:
+#    path: /swagger-ui.html
+#    disable-swagger-default-url: true
+#    config-url: /swagger-ui/swagger-config.yaml
+#    url: /v3/api-docs
+#    urls-primary-name: AI Note API
+
